@@ -96,27 +96,20 @@ async function startSend() {
   if (!botToken || !chatId) return { ok: false, code: "no_token" };
 
   try {
-    const telegramUrl = `https://api.telegram.org/bot${botToken}/sendMessage`;
-    const response = await fetch(telegramUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: `📺 ${videoUrl(videoId)}`,
-        disable_web_page_preview: false,
-      }),
+    const backendUrl = (settings.backendUrl || "http://localhost:8787").replace(/\/+$/, "");
+    const res = await api.sendAdmin(backendUrl, botToken, {
+      chat_id: Number(chatId),
+      url: videoUrl(videoId),
+      media_type: settings.mediaType,
+      video_quality: settings.videoQuality,
+      audio_bitrate_kbps: settings.mediaType === "audio" ? settings.audioBitrateKbps : null,
     });
-
-    const payload = await response.json().catch(() => null);
-    if (!response.ok || !payload || !payload.ok) {
-      const code = payload && payload.error_code === 401 ? "unauthorized" : "telegram";
-      return { ok: false, code, error: payload && payload.description ? payload.description : "" };
-    }
-
-    notify("notifSent", "notifSent", "success");
-    return { ok: true, job_id: String(Date.now()) };
+    notify("notifSending", "notifSending");
+    tracked.set(res.job_id, { polls: 0, netFails: 0, processingShown: false });
+    setTimeout(() => pollJob(res.job_id), POLL_INTERVAL_MS);
+    return { ok: true, job_id: res.job_id };
   } catch (e) {
-    return { ok: false, code: "network", error: String(e) };
+    return { ok: false, code: e instanceof ApiError ? e.code : "network" };
   }
 }
 
