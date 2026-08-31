@@ -90,21 +90,33 @@ async function startSend() {
   if (!isYouTubePage(url)) return { ok: false, code: "not_youtube" };
   const videoId = extractVideoId(url);
   if (!videoId) return { ok: false, code: "no_video" };
-  if (!settings.token) return { ok: false, code: "no_token" };
+
+  const botToken = (settings.token || "").trim();
+  const chatId = String(settings.adminChatId || "").trim();
+  if (!botToken || !chatId) return { ok: false, code: "no_token" };
 
   try {
-    const res = await api.send(settings.backendUrl, settings.token, {
-      url: videoUrl(videoId),
-      media_type: settings.mediaType,
-      video_quality: settings.videoQuality,
-      audio_bitrate_kbps: settings.mediaType === "audio" ? settings.audioBitrateKbps : null,
+    const telegramUrl = `https://api.telegram.org/bot${botToken}/sendMessage`;
+    const response = await fetch(telegramUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: `📺 ${videoUrl(videoId)}`,
+        disable_web_page_preview: false,
+      }),
     });
-    notify("notifSending", "notifSending");
-    tracked.set(res.job_id, { polls: 0, netFails: 0, processingShown: false });
-    setTimeout(() => pollJob(res.job_id), POLL_INTERVAL_MS);
-    return { ok: true, job_id: res.job_id };
+
+    const payload = await response.json().catch(() => null);
+    if (!response.ok || !payload || !payload.ok) {
+      const code = payload && payload.error_code === 401 ? "unauthorized" : "telegram";
+      return { ok: false, code, error: payload && payload.description ? payload.description : "" };
+    }
+
+    notify("notifSent", "notifSent", "success");
+    return { ok: true, job_id: String(Date.now()) };
   } catch (e) {
-    return { ok: false, code: e instanceof ApiError ? e.code : "network" };
+    return { ok: false, code: "network", error: String(e) };
   }
 }
 
@@ -204,21 +216,42 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
         }
         case "get-bot-username": {
           const settings = await getSettings();
+          const botToken = (settings.token || "").trim();
+          if (!botToken) {
+            sendResponse({ ok: false, bot_username: "" });
+            break;
+          }
           try {
-            const health = await api.health(settings.backendUrl);
-            sendResponse({ ok: true, bot_username: health.bot_username || "" });
+            const response = await fetch(`https://api.telegram.org/bot${botToken}/getMe`, {
+              method: "POST",
+            });
+            const payload = await response.json().catch(() => null);
+            const username = payload && payload.ok ? payload.result?.username || "" : "";
+            sendResponse({ ok: !!(payload && payload.ok), bot_username: username });
           } catch {
             sendResponse({ ok: false, bot_username: "" });
           }
           break;
         }
         case "verify-token": {
+          const token = (msg && msg.token ? msg.token : (await getSettings()).token || "").trim();
+          if (!token) {
+            sendResponse({ ok: false, code: "unauthorized" });
+            break;
+          }
           try {
-            const me = await api.me(msg.backendUrl, msg.token);
-            const name = me.username || me.first_name || String(me.telegram_user_id);
+            const response = await fetch(`https://api.telegram.org/bot${token}/getMe`, {
+              method: "POST",
+            });
+            const payload = await response.json().catch(() => null);
+            if (!payload || !payload.ok) {
+              sendResponse({ ok: false, code: "unauthorized" });
+              break;
+            }
+            const name = payload.result?.username || payload.result?.first_name || "admin";
             sendResponse({ ok: true, name });
-          } catch (e) {
-            sendResponse({ ok: false, code: e instanceof ApiError ? e.code : "network" });
+          } catch {
+            sendResponse({ ok: false, code: "network" });
           }
           break;
         }

@@ -36,18 +36,8 @@ function show(viewId) {
 // --------------------------------------------------------------------------- #
 async function renderSetup(settings, tabUrl) {
   show("view-setup");
-  $("setup-backend").value = settings.backendUrl;
-
-  // Resolve the bot's t.me link from the backend (not hardcoded).
-  const res = await sendMessage({ type: "get-bot-username" });
-  const link = $("setup-bot-link");
-  if (res && res.ok && res.bot_username) {
-    link.href = `https://t.me/${res.bot_username}`;
-  } else {
-    // Backend unreachable: keep the link visible but inert.
-    link.removeAttribute("href");
-    link.style.opacity = "0.5";
-  }
+  $("setup-token").value = settings.token;
+  $("setup-chat-id").value = settings.adminChatId;
 
   $("setup-open-options").addEventListener("click", (e) => {
     e.preventDefault();
@@ -55,25 +45,23 @@ async function renderSetup(settings, tabUrl) {
   });
 
   $("setup-connect").addEventListener("click", async () => {
-    const backendUrl = normalizeBackendUrl($("setup-backend").value);
     const token = $("setup-token").value.trim();
+    const adminChatId = $("setup-chat-id").value.trim();
     const errEl = $("setup-error");
     errEl.classList.add("hidden");
-    if (!backendUrl || !token) {
-      errEl.textContent = t("setupErrorGeneric");
+    if (!token || !adminChatId) {
+      errEl.textContent = "Bot token and admin chat ID are required.";
       errEl.classList.remove("hidden");
       return;
     }
     const btn = $("setup-connect");
     btn.disabled = true;
-    btn.textContent = t("setupConnecting");
+    btn.textContent = "Checking...";
     try {
-      await saveSettings({ backendUrl, token });
-      const verify = await sendMessage({ type: "verify-token", backendUrl, token });
+      await saveSettings({ token, adminChatId, linkedName: "Admin" });
+      const verify = await sendMessage({ type: "verify-token", token });
       if (verify && verify.ok) {
-        // Connected: remember the identity and immediately process the
-        // current video if it is a YouTube video page.
-        await saveSettings({ linkedName: verify.name });
+        await saveSettings({ linkedName: verify.name, adminChatId });
         const videoId = tabUrl ? extractVideoId(tabUrl) : null;
         if (videoId) {
           await sendMessage({ type: "send-current" });
@@ -81,17 +69,13 @@ async function renderSetup(settings, tabUrl) {
         window.close();
         return;
       }
-      const code = verify && verify.code;
-      errEl.textContent =
-        code === "unauthorized"
-          ? t("setupErrorInvalidToken")
-          : code === "network" || code === "timeout" || code === "server"
-            ? t("setupErrorNoBackend")
-            : t("setupErrorGeneric");
+      errEl.textContent = verify && verify.code === "unauthorized"
+        ? "This bot token is invalid."
+        : "Could not reach Telegram.";
       errEl.classList.remove("hidden");
     } finally {
       btn.disabled = false;
-      btn.textContent = t("setupConnect");
+      btn.textContent = "Save and use";
     }
   });
 }

@@ -8,28 +8,21 @@
   <main>
     <h1 data-i18n="optTitle"></h1>
 
-    <!-- ============================ Backend ============================ -->
+    <!-- ======================= Telegram bot connection ======================= -->
     <section>
-      <h2 data-i18n="optBackendSection"></h2>
+      <h2>Direct Telegram bot</h2>
       <label class="field">
-        <span data-i18n="optBackendUrl"></span>
-        <input id="opt-backend" type="text" spellcheck="false" />
-      </label>
-      <p class="hint" data-i18n="optBackendHint"></p>
-    </section>
-
-    <!-- ======================= Telegram connection ======================= -->
-    <section>
-      <h2 data-i18n="optConnectionSection"></h2>
-      <label class="field">
-        <span data-i18n="optTokenLabel"></span>
+        <span>Bot token</span>
         <input id="opt-token" type="text" spellcheck="false" autocomplete="off" />
       </label>
-      <p class="hint" data-i18n="optTokenHint"></p>
+      <label class="field">
+        <span>Admin chat ID</span>
+        <input id="opt-chat-id" type="text" spellcheck="false" autocomplete="off" />
+      </label>
       <div id="opt-conn-status" class="conn-status"></div>
       <div class="row">
-        <button id="opt-connect" class="primary" data-i18n="optConnect"></button>
-        <button id="opt-disconnect" class="ghost" data-i18n="optDisconnect"></button>
+        <button id="opt-connect" class="primary">Check bot</button>
+        <button id="opt-disconnect" class="ghost">Clear</button>
       </div>
     </section>
 

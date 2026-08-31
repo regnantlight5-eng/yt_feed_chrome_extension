@@ -5,37 +5,27 @@
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
-  <!-- ======================= Setup view (no token yet) ======================= -->
+  <!-- ======================= Setup view (bot token only) ======================= -->
   <div id="view-setup" class="view hidden">
     <h1 data-i18n="setupTitle"></h1>
-    <p class="intro" data-i18n="setupIntro"></p>
-
-    <ol class="steps">
-      <li>
-        <span data-i18n="setupStep1"></span>
-        <a id="setup-bot-link" class="bot-link" target="_blank" rel="noopener"
-           data-i18n="setupOpenBot"></a>
-      </li>
-      <li data-i18n="setupStep2"></li>
-      <li data-i18n="setupStep3"></li>
-    </ol>
+    <p class="intro">Put your Telegram bot token and your Telegram user ID here. The extension will send the current YouTube link directly to you.</p>
 
     <label class="field">
-      <span data-i18n="setupBackendLabel"></span>
-      <input id="setup-backend" type="text" spellcheck="false"
-             data-i18n-placeholder="setupBackendPlaceholder" />
-    </label>
-
-    <label class="field">
-      <span class="visually-hidden">Token</span>
+      <span>Bot token</span>
       <input id="setup-token" type="text" spellcheck="false" autocomplete="off"
-             data-i18n-placeholder="setupTokenPlaceholder" />
+             placeholder="123456:ABCDEF..." />
     </label>
 
-    <button id="setup-connect" class="primary" data-i18n="setupConnect"></button>
+    <label class="field">
+      <span>Admin chat ID</span>
+      <input id="setup-chat-id" type="text" spellcheck="false" autocomplete="off"
+             placeholder="487676560" />
+    </label>
+
+    <button id="setup-connect" class="primary">Save and use</button>
     <div id="setup-error" class="error hidden"></div>
 
-    <a id="setup-open-options" class="muted" href="#" data-i18n="setupOpenOptions"></a>
+    <a id="setup-open-options" class="muted" href="#">Open settings</a>
   </div>
 
   <!-- =========================== Main view =========================== -->

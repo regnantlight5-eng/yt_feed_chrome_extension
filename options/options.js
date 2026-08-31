@@ -39,20 +39,19 @@ function syncQualityVisibility() {
 
 async function refreshConnectionStatus(settings) {
   if (!settings.token) {
-    setConnStatus(t("optStatusNotLinked"), "warn");
+    setConnStatus("Bot token not set", "warn");
     return;
   }
   const verify = await sendMessage({
     type: "verify-token",
-    backendUrl: settings.backendUrl,
     token: settings.token,
   });
   if (verify && verify.ok) {
-    setConnStatus(t("optStatusLinked", [verify.name]), "ok");
+    setConnStatus(`Bot is connected: @${verify.name}`, "ok");
   } else if (verify && verify.code === "unauthorized") {
-    setConnStatus(t("optStatusInvalid"), "err");
+    setConnStatus("Invalid bot token", "err");
   } else {
-    setConnStatus(t("optStatusUnreachable"), "err");
+    setConnStatus("Telegram unreachable", "err");
   }
 }
 
@@ -60,8 +59,8 @@ async function init() {
   applyI18n();
   const settings = await getSettings();
 
-  $("opt-backend").value = settings.backendUrl;
   $("opt-token").value = settings.token;
+  $("opt-chat-id").value = settings.adminChatId;
   document.querySelector(`input[name="media-type"][value="${settings.mediaType}"]`).checked = true;
   $("opt-video-quality").value = settings.videoQuality;
   $("opt-audio-quality").value = String(settings.audioBitrateKbps);
@@ -74,27 +73,27 @@ async function init() {
   await refreshConnectionStatus(settings);
 
   $("opt-connect").addEventListener("click", async () => {
-    const backendUrl = normalizeBackendUrl($("opt-backend").value);
     const token = $("opt-token").value.trim();
+    const adminChatId = $("opt-chat-id").value.trim();
     $("opt-connect").disabled = true;
     try {
-      await saveSettings({ backendUrl, token });
-      await refreshConnectionStatus({ backendUrl, token });
+      await saveSettings({ token, adminChatId, linkedName: "Admin" });
+      await refreshConnectionStatus({ token, adminChatId });
     } finally {
       $("opt-connect").disabled = false;
     }
   });
 
   $("opt-disconnect").addEventListener("click", async () => {
-    if (!confirm(t("optDisconnectConfirm"))) return;
-    await saveSettings({ token: "", linkedName: "" });
+    if (!confirm("Clear the bot token and admin ID?")) return;
+    await saveSettings({ token: "", adminChatId: "", linkedName: "" });
     $("opt-token").value = "";
-    setConnStatus(t("optStatusNotLinked"), "warn");
+    $("opt-chat-id").value = "";
+    setConnStatus("Bot token not set", "warn");
   });
 
   $("opt-save").addEventListener("click", async () => {
     await saveSettings({
-      backendUrl: normalizeBackendUrl($("opt-backend").value),
       mediaType: mediaType(),
       videoQuality: $("opt-video-quality").value,
       audioBitrateKbps: parseInt($("opt-audio-quality").value, 10),
