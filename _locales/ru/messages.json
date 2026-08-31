@@ -1,0 +1,314 @@
+{
+  "extName": {
+    "message": "YT Feed",
+    "description": "Название расширения"
+  },
+  "extDescription": {
+    "message": "Отправляйте текущее YouTube-видео себе в Telegram",
+    "description": "Описание расширения"
+  },
+  "ctxOptions": {
+    "message": "Открыть настройки",
+    "description": "Пункт контекстного меню (правый клик по иконке)"
+  },
+  "setupTitle": {
+    "message": "Свяжите ваш Telegram",
+    "description": "Заголовок экрана настройки"
+  },
+  "setupIntro": {
+    "message": "Чтобы получать видео в Telegram, свяжите аккаунт с ботом YouTube-фидов.",
+    "description": "Введение на экране настройки"
+  },
+  "setupStep1": {
+    "message": "1. Откройте бота в Telegram:",
+    "description": "Шаг 1 инструкции (после ссылки)"
+  },
+  "setupStep2": {
+    "message": "2. Отправьте команду /link и скопируйте токен из ответа бота.",
+    "description": "Шаг 2 инструкции"
+  },
+  "setupStep3": {
+    "message": "3. Вставьте токен ниже и нажмите «Подключить».",
+    "description": "Шаг 3 инструкции"
+  },
+  "setupOpenBot": {
+    "message": "Открыть бота",
+    "description": "Подпись ссылки на Telegram-бота"
+  },
+  "setupTokenPlaceholder": {
+    "message": "ytfeed_…",
+    "description": "Плейсхолдер поля токена"
+  },
+  "setupBackendLabel": {
+    "message": "Адрес сервера",
+    "description": "Метка поля адреса сервера"
+  },
+  "setupBackendPlaceholder": {
+    "message": "http://localhost:8787",
+    "description": "Плейсхолдер адреса сервера"
+  },
+  "setupConnect": {
+    "message": "Подключить",
+    "description": "Кнопка подключения"
+  },
+  "setupConnecting": {
+    "message": "Подключение…",
+    "description": "Состояние кнопки при проверке"
+  },
+  "setupOpenOptions": {
+    "message": "Открыть полные настройки",
+    "description": "Ссылка на страницу настроек из всплывающего окна"
+  },
+  "setupErrorNoBackend": {
+    "message": "Нет связи с сервером. Проверьте адрес и что бот запущен.",
+    "description": "Ошибка: сервер недоступен"
+  },
+  "setupErrorInvalidToken": {
+    "message": "Неверный токен. Получите новый у бота командой /link.",
+    "description": "Ошибка: токен отклонён"
+  },
+  "setupErrorGeneric": {
+    "message": "Не удалось подключиться. Подробности — на странице настроек.",
+    "description": "Ошибка: общая"
+  },
+  "linkedAs": {
+    "message": "Связано: $NAME$",
+    "description": "Строка статуса со связанным аккаунтом. $NAME$ = имя пользователя или имя",
+    "placeholders": {
+      "NAME": {
+        "content": "$1",
+        "example": "RomanFlit"
+      }
+    }
+  },
+  "sendButton": {
+    "message": "Отправить в Telegram",
+    "description": "Основная кнопка отправки"
+  },
+  "sendButtonWorking": {
+    "message": "Отправляем…",
+    "description": "Состояние кнопки при отправке"
+  },
+  "notYouTube": {
+    "message": "Эта вкладка — не страница YouTube.",
+    "description": "Сообщение: вкладка не YouTube"
+  },
+  "noVideo": {
+    "message": "На этой странице YouTube нет видео.",
+    "description": "Сообщение: на странице нет видео"
+  },
+  "noToken": {
+    "message": "Сначала свяжите ваш Telegram.",
+    "description": "Сообщение: токен не настроен"
+  },
+  "popupVideoTitle": {
+    "message": "Текущее видео",
+    "description": "Метка над названием видео"
+  },
+  "notifSending": {
+    "message": "Готовим ваше видео…",
+    "description": "Уведомление: запрос принят"
+  },
+  "notifProcessing": {
+    "message": "Загружаем и кодируем…",
+    "description": "Уведомление: идёт загрузка/кодирование"
+  },
+  "notifSent": {
+    "message": "Отправлено в Telegram ✓",
+    "description": "Уведомление: доставка успешна"
+  },
+  "notifCancelled": {
+    "message": "Запрос отменён",
+    "description": "Уведомление: запрос отменён"
+  },
+  "notifTimeout": {
+    "message": "Всё ещё обрабатывается — придёт в Telegram, когда будет готово.",
+    "description": "Уведомление: ожидание истекло, но задача может завершиться"
+  },
+  "notifFailed": {
+    "message": "Не удалось отправить в Telegram",
+    "description": "Заголовок уведомления об ошибке"
+  },
+  "errInvalidUrl": {
+    "message": "Это не похоже на ссылку на YouTube-видео.",
+    "description": "Ошибка: неверный URL"
+  },
+  "errTooLarge": {
+    "message": "Это видео слишком большое для Telegram даже в минимальном качестве.",
+    "description": "Ошибка: видео слишком большое"
+  },
+  "errBlocked": {
+    "message": "Бот не может писать вам — возможно, вы его заблокировали. Разблокируйте бота и повторите.",
+    "description": "Ошибка: бот заблокирован"
+  },
+  "errNotStarted": {
+    "message": "Telegram не может отправить медиа, потому что вы ещё не начали чат с ботом.",
+    "description": "Ошибка: пользователь не начал бота"
+  },
+  "errOpenBot": {
+    "message": "Открыть бота",
+    "description": "Ссылка на бота после ошибок not-started/blocked"
+  },
+  "errDownloadFailed": {
+    "message": "Не удалось скачать видео. Возможно, оно приватное, с возрастным ограничением или временно недоступно.",
+    "description": "Ошибка: сбой загрузки"
+  },
+  "errVideoUnavailable": {
+    "message": "Это видео недоступно (приватное, удалённое или с гео-ограничением).",
+    "description": "Ошибка: видео недоступно"
+  },
+  "errYoutubeUnavailable": {
+    "message": "Сейчас не удалось связаться с YouTube. Попробуйте ещё раз через минуту.",
+    "description": "Ошибка: временный сбой YouTube/сети"
+  },
+  "errRateLimited": {
+    "message": "Слишком много запросов. Подождите немного и повторите.",
+    "description": "Ошибка: ограничение частоты"
+  },
+  "errUnauthorized": {
+    "message": "Ваш токен больше недействителен. Получите новый у бота командой /link.",
+    "description": "Ошибка: неверный или отозванный токен"
+  },
+  "errServer": {
+    "message": "Сервер недоступен. Проверьте, что бот запущен.",
+    "description": "Ошибка: 5xx на сервере"
+  },
+  "errNetwork": {
+    "message": "Ошибка сети. Проверьте подключение и адрес сервера.",
+    "description": "Ошибка: сетевой сбой / таймаут"
+  },
+  "errGeneric": {
+    "message": "Что-то пошло не так. Попробуйте ещё раз.",
+    "description": "Ошибка: общая"
+  },
+  "optTitle": {
+    "message": "Настройки YT Feed",
+    "description": "Заголовок страницы настроек"
+  },
+  "optBackendSection": {
+    "message": "Сервер",
+    "description": "Раздел: сервер"
+  },
+  "optBackendUrl": {
+    "message": "Адрес сервера",
+    "description": "Поле: адрес сервера"
+  },
+  "optBackendHint": {
+    "message": "Адрес API YouTube Feed Bot, доступный из этого браузера (по умолчанию http://localhost:8787).",
+    "description": "Подсказка под полем адреса сервера"
+  },
+  "optConnectionSection": {
+    "message": "Соединение с Telegram",
+    "description": "Раздел: соединение с Telegram"
+  },
+  "optTokenLabel": {
+    "message": "API-токен",
+    "description": "Поле: API-токен"
+  },
+  "optTokenHint": {
+    "message": "Получите у бота: откройте его в Telegram и отправьте /link. Токен показывается один раз — скопируйте его внимательно.",
+    "description": "Подсказка под полем токена"
+  },
+  "optStatusLinked": {
+    "message": "Связано: $NAME$",
+    "description": "Статус: связано. $NAME$ = аккаунт",
+    "placeholders": {
+      "NAME": {
+        "content": "$1",
+        "example": "RomanFlit"
+      }
+    }
+  },
+  "optStatusNotLinked": {
+    "message": "Не связано",
+    "description": "Статус: токен не задан"
+  },
+  "optStatusInvalid": {
+    "message": "Неверный токен",
+    "description": "Статус: токен отклонён"
+  },
+  "optStatusUnreachable": {
+    "message": "Сервер недоступен",
+    "description": "Статус: сетевая ошибка"
+  },
+  "optConnect": {
+    "message": "Подключить",
+    "description": "Кнопка подключения"
+  },
+  "optDisconnect": {
+    "message": "Отключить",
+    "description": "Кнопка отключения"
+  },
+  "optDisconnectConfirm": {
+    "message": "Отключить этот браузер? Активные запросы будут отменены.",
+    "description": "Подтверждение отключения"
+  },
+  "optMediaSection": {
+    "message": "Медиа",
+    "description": "Раздел: настройки медиа"
+  },
+  "optMediaType": {
+    "message": "Тип медиа",
+    "description": "Поле: тип медиа"
+  },
+  "optVideo": {
+    "message": "Видео",
+    "description": "Тип медиа: видео"
+  },
+  "optAudio": {
+    "message": "Аудио",
+    "description": "Тип медиа: аудио"
+  },
+  "optVideoQuality": {
+    "message": "Качество видео",
+    "description": "Поле: качество видео"
+  },
+  "optAudioQuality": {
+    "message": "Качество аудио",
+    "description": "Поле: качество аудио"
+  },
+  "qBest": {
+    "message": "Лучшее доступное",
+    "description": "Качество: лучшее"
+  },
+  "q1080": {
+    "message": "1080p",
+    "description": "Качество: 1080p"
+  },
+  "q720": {
+    "message": "720p",
+    "description": "Качество: 720p"
+  },
+  "q480": {
+    "message": "480p",
+    "description": "Качество: 480p"
+  },
+  "q360": {
+    "message": "360p",
+    "description": "Качество: 360p"
+  },
+  "q240": {
+    "message": "240p",
+    "description": "Качество: 240p"
+  },
+  "aHigh": {
+    "message": "Высокое (320 кбит/с)",
+    "description": "Качество аудио: высокое"
+  },
+  "aMedium": {
+    "message": "Среднее (192 кбит/с)",
+    "description": "Качество аудио: среднее"
+  },
+  "aLow": {
+    "message": "Низкое (128 кбит/с)",
+    "description": "Качество аудио: низкое"
+  },
+  "optSave": {
+    "message": "Сохранить",
+    "description": "Кнопка сохранения"
+  },
+  "optSaved": {
+    "message": "Сохранено ✓",
+    "description": "Подтверждение сохранения"
+  }
+}

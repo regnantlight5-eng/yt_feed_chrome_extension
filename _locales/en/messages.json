@@ -1,0 +1,314 @@
+{
+  "extName": {
+    "message": "YT Feed",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Send the current YouTube video to yourself on Telegram",
+    "description": "Extension description shown in the Chrome Web Store and toolbar"
+  },
+  "ctxOptions": {
+    "message": "Open settings",
+    "description": "Context menu item (right-click on the toolbar icon)"
+  },
+  "setupTitle": {
+    "message": "Link your Telegram account",
+    "description": "Setup screen title"
+  },
+  "setupIntro": {
+    "message": "To receive videos in Telegram, link your account to the YouTube feed bot.",
+    "description": "Setup screen introduction"
+  },
+  "setupStep1": {
+    "message": "1. Open the bot in Telegram:",
+    "description": "Setup instruction step 1 (a link follows)"
+  },
+  "setupStep2": {
+    "message": "2. Send the /link command and copy the token from the bot's reply.",
+    "description": "Setup instruction step 2"
+  },
+  "setupStep3": {
+    "message": "3. Paste the token below and connect.",
+    "description": "Setup instruction step 3"
+  },
+  "setupOpenBot": {
+    "message": "Open the bot",
+    "description": "Link label to open the Telegram bot"
+  },
+  "setupTokenPlaceholder": {
+    "message": "ytfeed_…",
+    "description": "Token input placeholder"
+  },
+  "setupBackendLabel": {
+    "message": "Backend URL",
+    "description": "Backend URL field label"
+  },
+  "setupBackendPlaceholder": {
+    "message": "http://localhost:8787",
+    "description": "Backend URL input placeholder"
+  },
+  "setupConnect": {
+    "message": "Connect",
+    "description": "Connect button"
+  },
+  "setupConnecting": {
+    "message": "Connecting…",
+    "description": "Connect button state while verifying"
+  },
+  "setupOpenOptions": {
+    "message": "Open full settings",
+    "description": "Link to the options page from the popup"
+  },
+  "setupErrorNoBackend": {
+    "message": "Cannot reach the backend. Check the URL and that the bot is running.",
+    "description": "Setup error: backend unreachable"
+  },
+  "setupErrorInvalidToken": {
+    "message": "Invalid token. Get a new one from the bot with /link.",
+    "description": "Setup error: token rejected by the backend"
+  },
+  "setupErrorGeneric": {
+    "message": "Could not connect. See the settings page for details.",
+    "description": "Setup error: generic"
+  },
+  "linkedAs": {
+    "message": "Linked as $NAME$",
+    "description": "Status line showing the linked Telegram identity. $NAME$ = username or first name",
+    "placeholders": {
+      "NAME": {
+        "content": "$1",
+        "example": "RomanFlit"
+      }
+    }
+  },
+  "sendButton": {
+    "message": "Send to Telegram",
+    "description": "Main send button in the popup"
+  },
+  "sendButtonWorking": {
+    "message": "Sending…",
+    "description": "Send button state while the request is in flight"
+  },
+  "notYouTube": {
+    "message": "This tab is not a YouTube page.",
+    "description": "Popup message when the active tab is not YouTube"
+  },
+  "noVideo": {
+    "message": "No video on this YouTube page.",
+    "description": "Popup message when the active tab is YouTube but has no video"
+  },
+  "noToken": {
+    "message": "Link your Telegram account first.",
+    "description": "Popup message when no token is configured"
+  },
+  "popupVideoTitle": {
+    "message": "Current video",
+    "description": "Label above the detected video title in the popup"
+  },
+  "notifSending": {
+    "message": "Preparing your video…",
+    "description": "Notification: request accepted, processing started"
+  },
+  "notifProcessing": {
+    "message": "Downloading and encoding…",
+    "description": "Notification: media is being downloaded/encoded"
+  },
+  "notifSent": {
+    "message": "Sent to Telegram ✓",
+    "description": "Notification: delivery succeeded"
+  },
+  "notifCancelled": {
+    "message": "Request cancelled",
+    "description": "Notification: the request was cancelled (e.g. token revoked)"
+  },
+  "notifTimeout": {
+    "message": "Still processing — it will arrive in Telegram when it's ready.",
+    "description": "Notification: polling gave up but the job may still finish server-side"
+  },
+  "notifFailed": {
+    "message": "Couldn't send to Telegram",
+    "description": "Notification title when delivery failed"
+  },
+  "errInvalidUrl": {
+    "message": "That doesn't look like a YouTube video link.",
+    "description": "Error: invalid URL"
+  },
+  "errTooLarge": {
+    "message": "This video is too large to send over Telegram, even at the lowest quality.",
+    "description": "Error: video too large for Telegram"
+  },
+  "errBlocked": {
+    "message": "The bot can't message you — you may have blocked it. Unblock the bot and try again.",
+    "description": "Error: bot blocked by the user"
+  },
+  "errNotStarted": {
+    "message": "Telegram couldn't send the media because you haven't started a chat with the bot yet.",
+    "description": "Error: user has not started the bot"
+  },
+  "errOpenBot": {
+    "message": "Open the bot",
+    "description": "Action link to open the bot (used after not-started/blocked errors)"
+  },
+  "errDownloadFailed": {
+    "message": "The video couldn't be downloaded. It may be private, age-restricted, or temporarily unavailable.",
+    "description": "Error: download failure"
+  },
+  "errVideoUnavailable": {
+    "message": "This video is unavailable (private, removed, or region-locked).",
+    "description": "Error: video unavailable"
+  },
+  "errYoutubeUnavailable": {
+    "message": "Couldn't reach YouTube right now. Please try again in a moment.",
+    "description": "Error: transient YouTube/network failure"
+  },
+  "errRateLimited": {
+    "message": "Too many requests right now. Please wait a moment and try again.",
+    "description": "Error: rate limited by the backend"
+  },
+  "errUnauthorized": {
+    "message": "Your token is no longer valid. Get a new one from the bot with /link.",
+    "description": "Error: invalid or revoked token"
+  },
+  "errServer": {
+    "message": "The feed server is unavailable. Check that the bot is running.",
+    "description": "Error: backend 5xx"
+  },
+  "errNetwork": {
+    "message": "Network error. Check your connection and the backend URL.",
+    "description": "Error: network failure / timeout"
+  },
+  "errGeneric": {
+    "message": "Something went wrong. Try again.",
+    "description": "Error: generic fallback"
+  },
+  "optTitle": {
+    "message": "YT Feed settings",
+    "description": "Options page title"
+  },
+  "optBackendSection": {
+    "message": "Backend",
+    "description": "Options section: backend"
+  },
+  "optBackendUrl": {
+    "message": "Backend URL",
+    "description": "Options field: backend URL"
+  },
+  "optBackendHint": {
+    "message": "Where the YouTube Feed Bot's API is reachable from this browser (default http://localhost:8787).",
+    "description": "Hint under the backend URL field"
+  },
+  "optConnectionSection": {
+    "message": "Telegram connection",
+    "description": "Options section: Telegram connection"
+  },
+  "optTokenLabel": {
+    "message": "API token",
+    "description": "Options field: API token"
+  },
+  "optTokenHint": {
+    "message": "Get it from the bot: open it in Telegram and send /link. The token is shown once — copy it carefully.",
+    "description": "Hint under the token field"
+  },
+  "optStatusLinked": {
+    "message": "Linked: $NAME$",
+    "description": "Connection status: linked. $NAME$ = identity",
+    "placeholders": {
+      "NAME": {
+        "content": "$1",
+        "example": "RomanFlit"
+      }
+    }
+  },
+  "optStatusNotLinked": {
+    "message": "Not linked",
+    "description": "Connection status: no token"
+  },
+  "optStatusInvalid": {
+    "message": "Invalid token",
+    "description": "Connection status: token rejected"
+  },
+  "optStatusUnreachable": {
+    "message": "Backend unreachable",
+    "description": "Connection status: network error"
+  },
+  "optConnect": {
+    "message": "Connect",
+    "description": "Options connect button"
+  },
+  "optDisconnect": {
+    "message": "Disconnect",
+    "description": "Options disconnect button"
+  },
+  "optDisconnectConfirm": {
+    "message": "Disconnect this browser? In-flight requests will be cancelled.",
+    "description": "Confirmation dialog for disconnect"
+  },
+  "optMediaSection": {
+    "message": "Media",
+    "description": "Options section: media settings"
+  },
+  "optMediaType": {
+    "message": "Media type",
+    "description": "Options field: media type"
+  },
+  "optVideo": {
+    "message": "Video",
+    "description": "Media type: video"
+  },
+  "optAudio": {
+    "message": "Audio",
+    "description": "Media type: audio"
+  },
+  "optVideoQuality": {
+    "message": "Video quality",
+    "description": "Options field: video quality"
+  },
+  "optAudioQuality": {
+    "message": "Audio quality",
+    "description": "Options field: audio quality"
+  },
+  "qBest": {
+    "message": "Best available",
+    "description": "Quality option: best"
+  },
+  "q1080": {
+    "message": "1080p",
+    "description": "Quality option: 1080p"
+  },
+  "q720": {
+    "message": "720p",
+    "description": "Quality option: 720p"
+  },
+  "q480": {
+    "message": "480p",
+    "description": "Quality option: 480p"
+  },
+  "q360": {
+    "message": "360p",
+    "description": "Quality option: 360p"
+  },
+  "q240": {
+    "message": "240p",
+    "description": "Quality option: 240p"
+  },
+  "aHigh": {
+    "message": "High (320 kbps)",
+    "description": "Audio quality: high"
+  },
+  "aMedium": {
+    "message": "Medium (192 kbps)",
+    "description": "Audio quality: medium"
+  },
+  "aLow": {
+    "message": "Low (128 kbps)",
+    "description": "Audio quality: low"
+  },
+  "optSave": {
+    "message": "Save",
+    "description": "Options save button"
+  },
+  "optSaved": {
+    "message": "Saved ✓",
+    "description": "Options save confirmation"
+  }
+}

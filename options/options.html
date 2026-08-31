@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main>
+    <h1 data-i18n="optTitle"></h1>
+
+    <!-- ============================ Backend ============================ -->
+    <section>
+      <h2 data-i18n="optBackendSection"></h2>
+      <label class="field">
+        <span data-i18n="optBackendUrl"></span>
+        <input id="opt-backend" type="text" spellcheck="false" />
+      </label>
+      <p class="hint" data-i18n="optBackendHint"></p>
+    </section>
+
+    <!-- ======================= Telegram connection ======================= -->
+    <section>
+      <h2 data-i18n="optConnectionSection"></h2>
+      <label class="field">
+        <span data-i18n="optTokenLabel"></span>
+        <input id="opt-token" type="text" spellcheck="false" autocomplete="off" />
+      </label>
+      <p class="hint" data-i18n="optTokenHint"></p>
+      <div id="opt-conn-status" class="conn-status"></div>
+      <div class="row">
+        <button id="opt-connect" class="primary" data-i18n="optConnect"></button>
+        <button id="opt-disconnect" class="ghost" data-i18n="optDisconnect"></button>
+      </div>
+    </section>
+
+    <!-- ============================= Media ============================= -->
+    <section>
+      <h2 data-i18n="optMediaSection"></h2>
+
+      <div class="field">
+        <span data-i18n="optMediaType"></span>
+        <div class="radios">
+          <label><input type="radio" name="media-type" value="video" /> <span data-i18n="optVideo"></span></label>
+          <label><input type="radio" name="media-type" value="audio" /> <span data-i18n="optAudio"></span></label>
+        </div>
+      </div>
+
+      <label class="field" id="field-video-quality">
+        <span data-i18n="optVideoQuality"></span>
+        <select id="opt-video-quality">
+          <option value="best" data-i18n="qBest"></option>
+          <option value="1080p" data-i18n="q1080"></option>
+          <option value="720p" data-i18n="q720"></option>
+          <option value="480p" data-i18n="q480"></option>
+          <option value="360p" data-i18n="q360"></option>
+          <option value="240p" data-i18n="q240"></option>
+        </select>
+      </label>
+
+      <label class="field" id="field-audio-quality">
+        <span data-i18n="optAudioQuality"></span>
+        <select id="opt-audio-quality">
+          <option value="320" data-i18n="aHigh"></option>
+          <option value="192" data-i18n="aMedium"></option>
+          <option value="128" data-i18n="aLow"></option>
+        </select>
+      </label>
+    </section>
+
+    <div class="row">
+      <button id="opt-save" class="primary" data-i18n="optSave"></button>
+      <span id="opt-saved" class="saved hidden" data-i18n="optSaved"></span>
+    </div>
+  </main>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
